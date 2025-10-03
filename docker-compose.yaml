@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:8.2
+    container_name: redis-local
+    command: ["redis-server", "--save", "20", "1", "--loglevel", "warning"]
+    volumes:
+      - /home/felipe/working/docker/data:/data
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
